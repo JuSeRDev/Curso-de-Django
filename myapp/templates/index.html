@@ -1,0 +1,33 @@
+<!--! quede en el minuto 2:24:42 del curso de Django -> https://www.youtube.com/watch?v=T1intZyhXDU&t=7539s -->
+
+{% extends "layouts/base.html" %}
+
+{% load static%}
+
+{% block content %}
+
+<h1>{{ title}}</h1>
+<img src="{% static "icon_github.jpg"%}" alt="" width="50px">
+<p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consectetur laboriosam quia consequatur illum sed, cum commodi cupiditate impedit officia laudantium pariatur dolor, odit unde amet iure quas similique dolorem quasi.</p>
+
+{% endblock %}
+
+<!-- 
+  creamos un template base.html
+  donde creamos un nav y un block content
+  y en index.html
+  extends "base.html" -> para heredar el template base.html
+  block content -> para indicar que el contenido de index.html se va a mostrar
+  endblock -> para finalizar el block content
+  dentro de block content ponemos el contenido de index.html
+
+  hacmos lo mismo con projects.html, tasks.html y about.html
+
+  ahora creamos una carpeta layouts dentro de templates
+  y donde vamos a tener todos las paginas que hereden van a estar dentro de la carpeta layouts
+  creamos un template base2.html para hacer la prueba con tasks.html
+  
+  -> dirigete a tasks.html
+  
+
+-->

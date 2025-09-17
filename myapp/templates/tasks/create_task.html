@@ -1,0 +1,87 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h1>Create a new task</h1>
+
+<!-- <input type="text" placeholder="Title">
+<textarea name="description" id=""></textarea> -->
+
+<!-- {{ form }} -->
+
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">save</button>
+</form>
+
+{% endblock %}
+
+
+<!--
+<- vengo de tasks.html
+
+### Formulario para taresas 
+
+# en myapp/views.py creamos una funcion nueva 
+# def create_task(request):
+#   return render(request, "create_task.html")
+# recuerda que renderizamos la plantilla del html
+
+# en myapp/urls.py creamos un path nuevo
+# path('create_task/', views.create_task),
+# aqui creamos la ruta solamente
+
+# en base.html creamos otra <li> para la ruta de create_task
+
+# se puede crear de forma traidicional inputs y demas ya que es un html como por ejemplo
+# <input type="text" placeholder="Title">
+# <textarea name="description" id=""></textarea>
+# pero hay una mejor manera de hacerlo gracisa a Django
+# dentro de myapp creamos un archivo nuevo llamado forms.py
+
+-> vamos a form.py
+
+# agregamos el parametro que creamos en views.py -> {{ form }}
+
+<- vengo de form.py
+
+# aqui creamos ahora un formulario comun con html con <form></form> pero agregamos {{ form }}
+
+# <form action="">
+#   {{ form }}
+#   <button type="submit">save</button>
+# </form>
+
+# de esta manera traemos el formulario creado en forms.py que agregamos en views.py en el parametro form
+# a {{ form }} le agregamos .as_div para qye se nuestre con la etiqueta <div></div> pero si fuera .as_p estuviera dentro de una etiquea <p></p>
+
+# ahora vamos a hacer que tenga accion con el backend
+# en la funcion "create_task" agregamos un print(request.GET) para ver lo que envia el formualirio, imprime esto por consola
+
+# -> <QueryDict: {'title': ['mi tarea nueva'], 'description': ['esta es una terea\r\n']}>
+# ahora puse:
+#  print(request.GET["title"]) -> ESTA ES LA FORMA DE OBTENER EL VALOR
+#  print(request.GET["description"]) -> ESTA ES LA FORMA DE OBTENER EL VALOR
+# y me devuleve la informacion de cada campo 
+# Tarea nueva
+# esta es una tarea nueva
+
+-> vamos a views.py
+
+<- venimos de views.py
+
+# ahora al formulario le ponemos el metodo post
+# <form method="POST">
+
+-> volvemos a views.py para hacer una modoficiacion en la funcion create_task
+
+<- volvemos de views.py despues de modificar la funcion create_task
+# ponemos arriba de {{ form.as_div }} dentro del <form></form>
+# {% csrf_token %} que es un token de seguridad
+# de esta manera ya enviamos formularios funcionando directamente con el backend
+
+-> nos vamos a views.py
+
+
+# 

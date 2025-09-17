@@ -1,0 +1,66 @@
+{% extends "layouts/base.html" %}
+{# {% extends "layouts/base2.html" %} #}
+
+{% block content %}
+
+<h1>Tasks</h1>
+{% for task in tasks %}
+  <div>
+    
+    <!-- comentarios que si se ven en el html tradicional -->
+    {# nota: estas es una tarea -> solo sirve en una linea #}
+    <h1>{% if task.done == False %} ⏳ {% else %} ✅ {% endif %} {{ task.title }}</h1>
+
+    {% if task.done == False %}
+    <p style="color: red">Tarea pendiente</p>
+    {% else %}
+    <p style="color: green">Tarea realizada</p>
+    {% endif %}
+
+    <p>{{ task.description}}</p>
+    <p>Project: {{ task.project.name }}</p>
+    <p>Project id: {{ task.project.id }}</p>
+    <button>Delete</button>
+    <button>✓ Done</button>
+  </div>
+{% endfor %}
+
+{% endblock %}
+
+<!-- 
+  # aqui en las opcioens html podemos color estilos normalmente
+  # creamos una condicion else if
+  
+  # {% if task.done == False %}
+  # <p style="color: red">Tarea pendiente</p>
+  # {% else %}
+  # <p style="color: green">Tarea realizada</p>
+  # {% endif %}
+  
+  # que normalmente utilizamos en JavaScript 
+  # y aprovechamos para hacer una pruebla de estilo con 
+  # style="color: red" para Tarea pendiente
+  # y style="color: green" para Tarea realizada
+
+  # tambien podemos usar emojis para mostrar el estado de la tarea
+  # y podemos escribir codigo o logica en una sola linea como hicimos en el h1
+
+  # tambien podemos usar emojis para mostrar el estado de la tarea
+  # y podemos escribir codigo o logica en una sola linea como hicimos en el h1
+  # <h1>{% if task.done == False %} ⏳ {% else %} ✅ {% endif %} {{ task.title }}</h1>
+  # la documentacion para esta codificacion se llama Jinja
+  # los comentario {# comentarions #} para que nos e vean solo sirve en una linea
+  # y los comentarion tradicionales de html funcionan normamlmente
+  # https://jinja.palletsprojects.com/en/stable/
+
+  <- vengo de index.html
+  
+  # en el template base2.html creamos un par de <h1> para hacer la prueba y aca
+  # extends "layouts/base2.html" -> para heredar el template base2.html
+  # de esta manera especificamos que aqui solamente traemos la informacion de base2.html y no base.html
+  # dejamos activa la linea de extends "layouts/base.html" para que traiga la informacion de base.html
+  # ya que es mas funcional para el curso
+
+  -> dirigete a create_task.html
+
+ -->

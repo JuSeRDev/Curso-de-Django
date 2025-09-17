@@ -1,0 +1,49 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h1>Create a new project</h1>
+
+<!-- {{ form }} -->
+
+<form method="POST">
+  {% csrf_token %}
+  {{ form }}
+  <button type="submit">save</button>
+</form>
+
+{% endblock %}
+
+<!-- 
+<- vemgp de urls.py
+
+# me traigo el base.html con extends "layouts/base.html" y agrego el block content
+# en base.html agrego un nuevo li con create_project
+
+-> voy para fomrs.py
+
+<- vengo de forms.py
+
+# en views.py creamos la funcion create_project
+# def create_project(request):
+#   return render(request, "projects/create_project.html", {
+#     "form": Create_new_project()
+#   })
+
+# en esta funcion definimos la variable form con la clase Create_new_project()
+# y por eso es que desde aca le pasamos el parametro form al a plantilla
+# {{ form }}
+
+# actualizamos el formulario
+
+# <form method="POST">
+# {% csrf_token %}
+# {{ form }}
+# <button type="submit">save</button>
+# </form>
+
+-> voy para views.py
+
+
+
+-->
